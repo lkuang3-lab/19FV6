@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19F｜V4.2 Turn-Based</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <section id="intro" class="intro-screen">
+    <div class="noise"></div>
+    <div id="introFlash" class="intro-flash"></div>
+    <div class="intro-elevator fp-view" id="cinemaElevator">
+      <div class="fp-vignette"></div>
+
+      <div class="floor-display" id="introFloor">17</div>
+
+      <div class="fp-panel" id="fpPanel">
+        <div class="panel-label">ELEVATOR CONTROL</div>
+        <div class="intro-buttons">
+          <button id="intro17">17</button>
+          <button id="intro18">18</button>
+          <button id="intro19">19</button>
+          <button id="introAlarm">!</button>
+        </div>
+      </div>
+
+      <div class="fp-cabin-wall"></div>
+      <div class="shadow stranger fp-stranger" id="introStranger">STRANGER</div>
+      <div class="fp-hand" id="fpHand"></div>
+
+      <div class="intro-door intro-left" id="introDoorLeft"></div>
+      <div class="intro-door intro-right" id="introDoorRight"></div>
+      <div class="door-slit" id="doorSlit"></div>
+
+      <div class="corridor-label" id="corridorLabel">17F CORRIDOR</div>
+      <div class="home-caption" id="homeCaption">你住在这栋楼的顶层。<br>这是你每天都会按下的按钮。</div>
+    </div>
+
+    <div class="broadcast">
+      <p>SYSTEM BROADCAST</p>
+      <div id="introText">点击屏幕继续</div>
+      <small>CLICK TO CONTINUE</small>
+    </div>
+
+    <button id="skipIntro">跳过序章</button>
+  </section>
+
+  <div id="alarmOverlay" class="alarm-overlay hidden">ALARM ACTIVE</div>
+  <main id="game" class="game hidden">
+    <header>
+      <div>
+        <h1>19F</h1>
+        <p>Turn-Based Build｜逃逸者视角</p>
+      </div>
+      <div id="phaseBadge">PHASE I / PREDICTION</div>
+    </header>
+
+    <section class="layout">
+      <section class="panel status">
+        <h2>当前状态</h2>
+        <div class="state-grid">
+          <div><span>当前回合</span><b id="roundText">1</b></div>
+          <div><span>电梯楼层</span><b id="floorText">17F</b></div>
+          <div><span>电梯状态</span><b id="doorText">门已关闭</b></div>
+          <div><span>报警状态</span><b id="alarmText">可使用</b></div>
+          <div><span>守卫信号</span><b id="signalText">未介入</b></div>
+          <div><span>胜利条件</span><b id="goalText">预测并脱离追击者</b></div>
+        </div>
+
+        <div class="visual">
+          <div class="floor-line f19"><span>19F</span></div>
+          <div class="floor-line f18"><span>18F</span></div>
+          <div class="floor-line f17"><span>17F</span></div>
+          <div id="elevatorBox" class="elevator-box">E</div>
+          <div id="guardDot" class="guard-dot">G</div>
+        </div>
+      </section>
+
+      <section class="panel action-panel">
+        <h2 id="turnTitle">第一回合：17楼门后</h2>
+        <p id="turnNarrative" class="narrative">
+          追击者已经离开电梯。门关闭前，你只听见楼梯方向传来脚步声。
+        </p>
+
+        <div class="alarm-section">
+          <h3>电梯设施</h3>
+          <button id="alarmButton" class="alarm-button">使用报警按钮</button>
+          <p id="alarmHint">报警是附加行动：按下后，本回合仍可继续选择行动。</p>
+        </div>
+
+        <div class="action-section">
+          <h3>本回合行动</h3>
+          <div id="actionButtons" class="action-buttons"></div>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <h2>逃逸者视角记录</h2>
+        <div id="playerLog" class="log"></div>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>回合回放 / 总结</h2>
+        <div id="resultBox" class="result">游戏进行中。</div>
+        <div id="replayBox" class="replay"></div>
+        <button id="restartButton" class="restart hidden">重新开始</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
